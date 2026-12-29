@@ -19,7 +19,7 @@ const description =
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlClean = appStoreUrl(APP_IDS.untangleDots);
 const appUrlCta = appStoreUrl(APP_IDS.untangleDots, 'web-untangle-dots');
-const privacyUrl = 'https://sedricbenson.github.io/disclosures/untangle/privacy.html';
+const privacyUrl = `${site}/untangle-dots/privacy`;
 
 const faqs = [
   {
@@ -93,7 +93,7 @@ const schema = {
             'One-time purchase. Unlocks the full 200-level campaign (Bronze → Silver → Gold → Sapphire). Daily Puzzle stays free. No subscription.',
         },
       ],
-      publisher: { '@type': 'Organization', name: 'Alpine Squad', url: site },
+      publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
       privacyPolicy: privacyUrl,
     },
     {

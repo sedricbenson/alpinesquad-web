@@ -7,63 +7,13 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/bible-blitz/privacy",
-      "destination": "https://sedricbenson.github.io/disclosures/bibleblitz/privacy.html",
-      "permanent": false
-    },
-    {
-      "source": "/bible-blitz/terms",
-      "destination": "https://sedricbenson.github.io/disclosures/bibleblitz/terms.html",
-      "permanent": false
-    },
-    {
-      "source": "/spelly/privacy",
-      "destination": "https://sedricbenson.github.io/disclosures/spelly/privacy.html",
-      "permanent": false
-    },
-    {
-      "source": "/spelly/terms",
-      "destination": "https://sedricbenson.github.io/disclosures/spelly/terms.html",
-      "permanent": false
-    },
-    {
-      "source": "/:app(hamcram|scratchy|pianotune|musicquest|glide|switch)/privacy",
-      "destination": "https://sedricbenson.github.io/disclosures/:app/privacy.html",
-      "permanent": false
-    },
-    {
-      "source": "/:app(hamcram|scratchy|pianotune|musicquest|glide|switch)/terms",
-      "destination": "https://sedricbenson.github.io/disclosures/:app/terms.html",
-      "permanent": false
-    },
-    {
-      "source": "/untangle-dots/privacy",
-      "destination": "https://sedricbenson.github.io/disclosures/untangle/privacy.html",
-      "permanent": false
-    },
-    {
-      "source": "/untangle-dots/terms",
-      "destination": "https://sedricbenson.github.io/disclosures/untangle/terms.html",
-      "permanent": false
-    },
-    {
-      "source": "/word-trap/privacy",
-      "destination": "https://sedricbenson.github.io/disclosures/wordtrap/privacy.html",
-      "permanent": false
-    },
-    {
-      "source": "/word-trap/terms",
-      "destination": "https://sedricbenson.github.io/disclosures/wordtrap/terms.html",
-      "permanent": false
-    },
-    {
-      "source": "/current-charts/privacy",
-      "destination": "https://sedricbenson.github.io/disclosures/currentcharts/privacy.html",
-      "permanent": false
-    },
-    {
       "source": "/current-charts/terms",
       "destination": "https://sedricbenson.github.io/disclosures/currentcharts/terms.html",
+      "permanent": false
+    },
+    {
+      "source": "/:app(spelly|musicquest|scratchy|bible-blitz|pianotune)/support",
+      "destination": "/support",
       "permanent": false
     },
     {

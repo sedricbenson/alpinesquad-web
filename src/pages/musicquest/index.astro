@@ -18,7 +18,7 @@ const description =
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlClean = appStoreUrl(APP_IDS.musicQuest);
 const appUrlCta = appStoreUrl(APP_IDS.musicQuest, 'web-musicquest');
-const privacyUrl = 'https://sedricbenson.github.io/disclosures/musicquest/privacy.html';
+const privacyUrl = `${site}/musicquest/privacy`;
 
 const faqs = [
   {
@@ -88,7 +88,7 @@ const schema = {
             'One-time purchase. Unlocks Name That Key, Note Values, and Music Journey units 4+. No subscription.',
         },
       ],
-      publisher: { '@type': 'Organization', name: 'Alpine Squad', url: site },
+      publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
       privacyPolicy: privacyUrl,
     },
     {

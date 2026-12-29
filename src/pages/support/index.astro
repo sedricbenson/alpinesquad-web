@@ -15,7 +15,7 @@ import { breadcrumbList } from '../../lib/seo';
 
 const title = 'Support — Alpine Squad apps';
 const description =
-  'Help for Bible Blitz, Spelly, MusicQuest, Scratchy, HamCram, Glide, and Untangle Dots: restoring a purchase, ads, your data, deleting the app, and how to reach us.';
+  'Help for Bible Blitz, Spelly, MusicQuest, Scratchy, HamCram, Glide, Untangle Dots, and Current Charts: restoring a purchase, ads, your data, deleting the app, and how to reach us.';
 
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const email = 'support@alpinesquad.com';
@@ -28,6 +28,7 @@ const apps = [
   { name: 'HamCram', href: '/hamcram#faq', privacy: '/hamcram/privacy', model: 'Paid once up front. No ads, no in-app purchases.' },
   { name: 'Glide', href: '/glide#faq', privacy: '/glide/privacy', model: 'Free download. One optional one-time unlock. No ads.' },
   { name: 'Untangle Dots', href: '/untangle-dots#faq', privacy: '/untangle-dots/privacy', model: 'Free download. One optional one-time unlock. No ads.' },
+  { name: 'Current Charts', href: '/current-charts#faq', privacy: '/current-charts/privacy', model: 'Free download. Optional subscription: weekly, monthly, or yearly. No ads.' },
 ];
 
 const faqs = [
@@ -41,7 +42,7 @@ const faqs = [
   },
   {
     q: 'Which of your apps have ads?',
-    a: 'Only Scratchy. It is free with ads, and its optional Premium Unlock removes them. Bible Blitz, Spelly, MusicQuest, HamCram, Glide, and Untangle Dots have no ads.',
+    a: 'Only Scratchy. It is free with ads, and its optional Premium Unlock removes them. Bible Blitz, Spelly, MusicQuest, HamCram, Glide, Untangle Dots, and Current Charts have no ads.',
   },
   {
     q: 'Is any of my data sent to you?',

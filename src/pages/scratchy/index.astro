@@ -20,7 +20,7 @@ const description =
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlClean = appStoreUrl(APP_IDS.scratchy);
 const appUrlCta = appStoreUrl(APP_IDS.scratchy, 'web-scratchy');
-const privacyUrl = 'https://sedricbenson.github.io/disclosures/scratchy/privacy.html';
+const privacyUrl = `${site}/scratchy/privacy`;
 
 const faqs = [
   {
@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     q: 'Is this the official Alpine Squad Scratchy?',
-    a: 'Yes — Scratchy - Scratch & Guess by Sedric Benson / Alpine Squad on the App Store (id 6786076591). This hub page at alpinesquad.com/scratchy is the owned marketing surface. Unrelated sites that reuse the “Scratchy” name are not this app.',
+    a: 'Yes. Scratchy - Scratch & Guess (App Store id 6786076591) is made by Alpine Squad LLC. This hub page at alpinesquad.com/scratchy is the owned marketing surface. Unrelated sites that reuse the “Scratchy” name are not this app.',
   },
 ];
 
@@ -127,7 +127,7 @@ const schema = {
           category: 'In-app purchase',
         },
       ],
-      publisher: { '@type': 'Organization', name: 'Alpine Squad', url: site },
+      publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
       privacyPolicy: privacyUrl,
     },
     {

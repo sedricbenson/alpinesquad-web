@@ -21,7 +21,7 @@ const description =
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlClean = appStoreUrl(APP_IDS.hamCram);
 const appUrlCta = appStoreUrl(APP_IDS.hamCram, 'web-hamcram');
-const privacyUrl = 'https://sedricbenson.github.io/disclosures/hamcram/privacy.html';
+const privacyUrl = `${site}/hamcram/privacy`;
 
 const faqs = [
   {
@@ -80,7 +80,7 @@ const schema = {
         description:
           'One-time App Store purchase. Technician and General NCVEC pools, Learn, flashcards, quizzes, and 35-question practice exams. No subscription, no IAP, no ads.',
       },
-      publisher: { '@type': 'Organization', name: 'Alpine Squad', url: site },
+      publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
       privacyPolicy: privacyUrl,
     },
     {

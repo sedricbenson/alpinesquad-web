@@ -18,7 +18,7 @@ const description =
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlClean = currentChartsStoreUrl();
 const appUrlCta = currentChartsStoreUrl('web-current-charts');
-const privacyUrl = 'https://sedricbenson.github.io/disclosures/currentcharts/privacy.html';
+const privacyUrl = `${site}/current-charts/privacy`;
 
 const faqs = [
   {
@@ -79,7 +79,7 @@ const schema = {
           description: '7-day free trial for new subscribers on the yearly plan only.',
         },
       ],
-      publisher: { '@type': 'Organization', name: 'Alpine Squad', url: site },
+      publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
       privacyPolicy: privacyUrl,
     },
     {

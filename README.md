@@ -7,6 +7,8 @@ Marketing site for [Alpine Squad](https://alpinesquad.com) and its apps. Built w
 - `/` — Alpine Squad umbrella landing (lists every shipped app)
 - `/bibleblitz` — Bible Blitz product page
 
+- `/<app>/privacy`, `/<app>/terms`, `/<app>/support` — text in `src/legal/<app>/`. Shipped apps and App Store listings link to these addresses, so never remove one without a redirect.
+
 Add a new app = add a new page under `src/pages/<app-name>/index.astro` + a card to `apps` in `src/pages/index.astro`.
 
 ## Local dev

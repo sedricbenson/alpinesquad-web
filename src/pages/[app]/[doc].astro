@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+
+/**
+ * Privacy, terms and support pages: alpinesquad.com/<app>/<privacy|terms|support>.
+ *
+ * The text is plain HTML in src/legal/<app>/<doc>.html. Every address here is
+ * compiled into shipped apps and App Store listings, so never rename or remove
+ * one without leaving a redirect. Apps without a support file use /support.
+ */
+
+const APP_NAMES: Record<string, string> = {
+  'current-charts': 'Current Charts',
+  'untangle-dots': 'Untangle Dots',
+  switch: 'Switch',
+  scratchy: 'Scratchy',
+  spelly: 'Spelly',
+  musicquest: 'MusicQuest',
+  'bible-blitz': 'Bible Blitz',
+  hamcram: 'HamCram',
+  glide: 'Glide',
+  pianotune: 'Pianotune',
+  'word-trap': 'Word Trap',
+};
+const DOC_NAMES: Record<string, string> = {
+  privacy: 'Privacy Policy',
+  terms: 'Terms of Use',
+  support: 'Support',
+};
+
+export function getStaticPaths() {
+  const files = import.meta.glob('../../legal/*/*.html', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }) as Record<string, string>;
+  return Object.entries(files).map(([path, body]) => {
+    const [app, file] = path.split('/').slice(-2);
+    return { params: { app, doc: file.replace('.html', '') }, props: { body } };
+  });
+}
+
+const { app, doc } = Astro.params as { app: string; doc: string };
+const { body } = Astro.props as { body: string };
+const name = APP_NAMES[app];
+if (!name || !DOC_NAMES[doc]) throw new Error(`Unknown legal page: ${app}/${doc}`);
+const title = `${name}: ${DOC_NAMES[doc]}`;
+const description = `${DOC_NAMES[doc]} for ${name}, published by Alpine Squad LLC.`;
+---
+
+<BaseLayout {title} {description}>
+  <SiteNav />
+  <main class="legal">
+    <div class="container-narrow">
+      <p class="legal-back"><a href={`/${app}`}>← {name}</a></p>
+      <Fragment set:html={body} />
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style is:global>
+  .legal { padding: 40px 0 72px; }
+  .legal h1 { font-family: var(--serif); font-size: clamp(32px, 6vw, 44px); line-height: 1.15; margin: 16px 0 6px; }
+  .legal h2 { font-size: 20px; margin: 34px 0 8px; }
+  .legal p { margin: 0 0 12px; }
+  .legal ul { margin: 0 0 12px; padding-left: 1.4em; }
+  .legal li { margin-bottom: 6px; }
+  .legal .meta { color: var(--ink-soft); font-size: 15px; }
+  .legal .legal-back { margin: 0; font-size: 15px; }
+  .legal p a:not(.legal-back a), .legal li a { text-decoration: underline; text-underline-offset: 2px; }
+  .legal .warn { border: 1px solid #d97706; border-radius: 8px; padding: 12px 16px; background: rgba(217, 119, 6, 0.08); }
+</style>

@@ -7,27 +7,19 @@ import sitemap from '@astrojs/sitemap';
 // SEO is the headline feature here. Astro outputs static HTML, zero JS by
 // default, with sitemap + robots + structured data per page. Lighthouse
 // targets: 100/100/100/100.
-// Privacy/terms live in the disclosures repo (GitHub Pages). Declaring the
-// redirects here makes them work on ANY host (astro preview included);
-// vercel.json duplicates them as proper server-side 307s in production.
-const DISCLOSURE_APPS = {
-  'bible-blitz': 'bibleblitz',
-  spelly: 'spelly',
-  hamcram: 'hamcram',
-  scratchy: 'scratchy',
-  pianotune: 'pianotune',
-  musicquest: 'musicquest',
-  glide: 'glide',
-  'untangle-dots': 'untangle',
-  'word-trap': 'wordtrap',
-  switch: 'switch',
-  'current-charts': 'currentcharts',
+// Privacy, terms and support pages live in src/legal/<app>/ and are served by
+// src/pages/[app]/[doc].astro. Apps already on people's phones open the old
+// sedricbenson.github.io/disclosures addresses, so those must keep working too.
+const redirects = {
+  '/bibleblitz': '/bible-blitz',
+  '/spelly/support': '/support',
+  '/musicquest/support': '/support',
+  '/scratchy/support': '/support',
+  '/bible-blitz/support': '/support',
+  '/pianotune/support': '/support',
+  // Moves to src/legal/ once its Canadian data wording is settled.
+  '/current-charts/terms': 'https://sedricbenson.github.io/disclosures/currentcharts/terms.html',
 };
-const redirects = { '/bibleblitz': '/bible-blitz' };
-for (const [route, folder] of Object.entries(DISCLOSURE_APPS)) {
-  redirects[`/${route}/privacy`] = `https://sedricbenson.github.io/disclosures/${folder}/privacy.html`;
-  redirects[`/${route}/terms`] = `https://sedricbenson.github.io/disclosures/${folder}/terms.html`;
-}
 
 export default defineConfig({
   site: 'https://alpinesquad.com',

@@ -9,9 +9,9 @@ import { breadcrumbList } from '../../lib/seo';
  * Do not invent public review/rejection details. No Download CTA.
  */
 
-const title = 'Switch — Lights Out Puzzle for iPhone & iPad | Coming Soon';
+const title = 'Switch — Lights Out Puzzle for iPhone | Coming Soon';
 const description =
-  'Switch is a lights-out style puzzle from Alpine Squad for iPhone and iPad. Flip switches, chase the pattern, clear the board. Coming soon to the App Store — not yet available for download. Official page: alpinesquad.com/switch.';
+  'Switch is a lights-out style puzzle from Alpine Squad for iPhone. Flip switches, chase the pattern, clear the board. Coming soon to the App Store — not yet available for download. Official page: alpinesquad.com/switch.';
 
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 
@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: 'What is Switch?',
-    a: 'A lights-out style puzzle: tap switches, chase the lit pattern, and clear the board. Calm, skill-based, built for short sessions on iPhone and iPad.',
+    a: 'A lights-out style puzzle: tap switches, chase the lit pattern, and clear the board. Calm, skill-based, built for short sessions on iPhone.',
   },
   {
     q: 'Who makes Switch?',
@@ -46,7 +46,7 @@ const schema = {
       description,
       url: `${site}/switch`,
       image: `${site}/images/switch-icon.png`,
-      publisher: { '@type': 'Organization', name: 'Alpine Squad', url: site },
+      publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
     },
     {
       '@type': 'FAQPage',
@@ -85,7 +85,7 @@ const schema = {
     <div class="s-hero-bg" aria-hidden="true"><div class="s-hero-glow"></div></div>
     <div class="container s-hero-inner">
       <img class="s-hero-icon" src="/images/switch-icon.png" alt="Switch app icon" width="84" height="84" />
-      <p class="s-eyebrow">Switch · iPhone &amp; iPad</p>
+      <p class="s-eyebrow">Switch · iPhone</p>
       <h1>Flip the lights. <span class="s-hero-accent">Clear the board.</span></h1>
       <p class="s-lede">
         A lights-out style puzzle from Alpine Squad — tap switches, chase the pattern, finish the

@@ -18,7 +18,7 @@ const description =
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlClean = appStoreUrl(APP_IDS.glide);
 const appUrlCta = appStoreUrl(APP_IDS.glide, 'web-glide');
-const privacyUrl = 'https://sedricbenson.github.io/disclosures/glide/privacy.html';
+const privacyUrl = `${site}/glide/privacy`;
 
 const faqs = [
   {
@@ -92,7 +92,7 @@ const schema = {
             'One-time purchase. Unlocks the full 200-level path (Foothills → Ice Shelf → Summit → Sky). Daily Puzzle stays free. No subscription.',
         },
       ],
-      publisher: { '@type': 'Organization', name: 'Alpine Squad', url: site },
+      publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
       privacyPolicy: privacyUrl,
     },
     {
