@@ -1,19 +1,18 @@
 ---
 import AppShell from '../../layouts/AppShell.astro';
 import AppStoreButton from '../../components/AppStoreButton.astro';
-import ScreenshotSlots from '../../components/ScreenshotSlots.astro';
 import { appStoreUrl, APP_IDS, breadcrumbList } from '../../lib/seo';
 
 /**
  * MusicQuest — dedicated product marketing page on the Alpine Squad hub.
- * Grounded in live App Store listing + itunes lookup (2026-10-07).
- * Do not invent ratings (0 public). Screenshots from live ASC iPhone set.
- * Public App Store: Only for iPhone / 0 iPad screenshots — do not claim iPad.
+ * Facts match the live 2.0 App Store listing (2026-12-30).
+ * Do not invent ratings (0 public). No app screens on this page (Sedric 2026-12-29).
+ * iPhone and iPad from 2.0.
  */
 
-const title = 'MusicQuest — Learn to Read Sheet Music for iPhone | Treble, Bass & Alto';
+const title = 'MusicQuest — Learn to Read Sheet Music on iPhone and iPad';
 const description =
-  'Learn to read sheet music with MusicQuest for iPhone. Free Name That Note forever (treble, bass & alto). Music Journey Learn→Drill→Quest — first 3 units free. Unlock Everything $2.99 one-time. No ads, no accounts, no subscription. Available on the App Store.';
+  'Learn to read sheet music by playing, a few notes at a time. Five paths from the first beat to key signatures, for iPhone and iPad. The first 7 lessons and Name That Note are free. One $2.99 purchase unlocks the rest. No ads, no accounts, no subscription.';
 
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlClean = appStoreUrl(APP_IDS.musicQuest);
@@ -22,28 +21,36 @@ const privacyUrl = `${site}/musicquest/privacy`;
 
 const faqs = [
   {
-    q: 'What is free forever?',
-    a: 'Name That Note — see a note on the staff and identify it across treble, bass, and alto clefs (easy, medium, and hard). It stays included with the download forever.',
+    q: 'What is free?',
+    a: 'The first 7 lessons, Name That Note in every clef, and the game Beat Garden, which opens after the first rhythm lesson.',
   },
   {
-    q: 'What is Music Journey?',
-    a: 'A guided path that walks you through note reading one step at a time. Every unit uses the same loop: Learn (piano-style keyboard, no score pressure), Drill (instant-feedback flashcards), then Quest (a short round on what you just learned). The first 3 units are free; units 4+ unlock with Unlock Everything.',
+    q: 'What does Unlock Everything open?',
+    a: 'The rest of the 34 lessons, the extra packs, and the other games, such as Name That Key and Note Values. It is one $2.99 purchase, never a subscription.',
   },
   {
-    q: 'What is Unlock Everything?',
-    a: 'A one-time $2.99 in-app purchase — never a subscription. It unlocks Name That Key, Note Values, and Music Journey units 4+. Name That Note stays free forever.',
+    q: 'What are the five paths?',
+    a: 'Rhythm, Treble Clef, Bass Clef, Both Clefs, and Keys and Signs. Extra packs add the alto clef, more keys, more rhythm, and intervals by eye and by ear.',
   },
   {
-    q: 'What is the Mastery Map?',
-    a: 'A color-coded progress view across every note taught so far — built so parents and teachers can see where a student is strong or weak in about 30 seconds.',
+    q: 'Is there a lot to read?',
+    a: 'Almost nothing. Lessons show what to do, so it works for beginners of any age. Every lesson also works with the sound off, and wrong answers are marked with stripes as well as color.',
+  },
+  {
+    q: 'Can I see how my child is doing?',
+    a: 'Yes. A progress report shows what they have learned, and there is a certificate for each finished path.',
+  },
+  {
+    q: 'I used an earlier version. Do I keep my progress?',
+    a: 'Yes. Your saved progress carries over, and lessons you finished for free stay open.',
   },
   {
     q: 'Does it work offline? Are there ads or accounts?',
-    a: 'Fully offline after download. No accounts, no login, no data collection, no ads. Practice data stays on your device. Privacy policy: ' + privacyUrl,
+    a: 'It works offline after download. No accounts, no login, no data collection, no ads. Practice data stays on your device. Privacy policy: ' + privacyUrl,
   },
   {
     q: 'iPhone or iPad?',
-    a: 'Available on the App Store for iPhone (iOS 17+). The public listing is Only for iPhone; product screenshots on this page are from the live iPhone App Store set.',
+    a: 'Both. MusicQuest needs iOS or iPadOS 17 or later.',
   },
 ];
 
@@ -53,7 +60,7 @@ const schema = {
     {
       '@type': 'MobileApplication',
       name: 'MusicQuest: Learn Music Theory',
-      operatingSystem: 'iOS 17+',
+      operatingSystem: 'iOS 17+, iPadOS 17+',
       applicationCategory: 'EducationApplication',
       applicationSubCategory: 'Music Education',
       description,
@@ -61,13 +68,6 @@ const schema = {
       installUrl: appUrlClean,
       downloadUrl: appUrlClean,
       image: `${site}/images/musicquest-icon.png`,
-      screenshot: [
-        `${site}/images/musicquest-home.webp`,
-        `${site}/images/musicquest-gameplay.webp`,
-        `${site}/images/musicquest-feedback.webp`,
-        `${site}/images/musicquest-journey-map.webp`,
-        `${site}/images/musicquest-settings.webp`,
-      ],
       offers: [
         {
           '@type': 'Offer',
@@ -76,7 +76,7 @@ const schema = {
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
           description:
-            'Download includes Name That Note (treble, bass & alto) forever and Music Journey units 1–3.',
+            'Download includes the first 7 lessons, Name That Note in every clef, and Beat Garden.',
         },
         {
           '@type': 'Offer',
@@ -85,7 +85,7 @@ const schema = {
           priceCurrency: 'USD',
           category: 'In-app purchase',
           description:
-            'One-time purchase. Unlocks Name That Key, Note Values, and Music Journey units 4+. No subscription.',
+            'One-time purchase. Unlocks the rest of the lessons, extra packs and games. No subscription.',
         },
       ],
       publisher: { '@type': 'Organization', name: 'Alpine Squad', legalName: 'Alpine Squad LLC', url: site },
@@ -123,8 +123,7 @@ const schema = {
   termsPath="/musicquest/terms"
   contactEmail="support@alpinesquad.com"
   navLinks={[
-    { label: 'Screenshots', href: '#screenshots' },
-    { label: 'Journey', href: '#journey' },
+    { label: 'Paths', href: '#paths' },
     { label: 'Pricing', href: '#pricing' },
     { label: 'FAQ', href: '#faq' },
   ]}
@@ -134,121 +133,67 @@ const schema = {
     <div class="s-hero-bg" aria-hidden="true"><div class="s-hero-glow"></div></div>
     <div class="container s-hero-inner">
       <img class="s-hero-icon" src="/images/musicquest-icon.png" alt="MusicQuest app icon" width="84" height="84" />
-      <p class="s-eyebrow">MusicQuest · Learn Music Theory · iPhone</p>
+      <p class="s-eyebrow">MusicQuest · Learn Music Theory · iPhone &amp; iPad</p>
       <h1>Read sheet music like you <span class="s-hero-accent">read words</span>.</h1>
       <p class="s-lede">
-        Note recognition that sticks — Free Name That Note forever across treble, bass, and alto.
-        Music Journey guides Learn → Drill → Quest. Unlock Everything is <strong>$2.99 one-time</strong>
-        — no subscription, no ads, no accounts.
+        Learn by playing, a few notes at a time. Five paths lead from the first beat to key
+        signatures. The first 7 lessons are free, and <strong>$2.99 once</strong> unlocks the rest.
+        No subscription, no ads, no accounts.
       </p>
       <div class="s-hero-cta">
         <AppStoreButton href={appUrlCta} label="Download MusicQuest on the App Store" />
-        <p class="s-hero-claims">Free Name That Note forever · Unlock Everything $2.99 once · Offline &amp; private</p>
+        <p class="s-hero-claims">First 7 lessons free · Unlock everything $2.99 once · Offline &amp; private</p>
       </div>
     </div>
   </section>
 
-  <!-- SCREENSHOTS — live App Store iPhone set ------------------------ -->
-  <ScreenshotSlots
-    eyebrow="In the app"
-    heading="Real screens from the App Store."
-    lede="Home, Name That Note, instant feedback, Music Journey / Mastery Map, and Settings — the live iPhone screenshot set."
-    shots={[
-      {
-        src: '/images/musicquest-home.webp',
-        label: 'Home',
-        alt: 'MusicQuest home screen with practice modes',
-      },
-      {
-        src: '/images/musicquest-gameplay.webp',
-        label: 'Name That Note',
-        alt: 'MusicQuest Name That Note quiz with a note on the staff',
-      },
-      {
-        src: '/images/musicquest-feedback.webp',
-        label: 'Instant feedback',
-        alt: 'MusicQuest instant feedback after naming a note',
-      },
-      {
-        src: '/images/musicquest-journey-map.webp',
-        label: 'Journey & Mastery Map',
-        alt: 'MusicQuest Music Journey and Mastery Map progress view',
-      },
-      {
-        src: '/images/musicquest-settings.webp',
-        label: 'Settings',
-        alt: 'MusicQuest settings for appearance and sound',
-      },
-    ]}
-  />
-
-  <!-- JOURNEY ---------------------------------------------------------- -->
-  <section class="s-section" id="journey">
+  <!-- PATHS ------------------------------------------------------------ -->
+  <section class="s-section" id="paths">
     <div class="container">
-      <p class="s-eyebrow">Music Journey</p>
-      <h2 class="s-h2">Learn. Drill. Quest.</h2>
+      <p class="s-eyebrow">34 lessons</p>
+      <h2 class="s-h2">Five paths, one next step.</h2>
       <p class="s-section-lede">
-        Not sure where to start? Music Journey walks you through note reading one small step at a
-        time. Every unit uses the same loop — and the first 3 units are free.
+        Home shows one thing: the next lesson, as real notes on a staff. Tap Continue and play.
+        The paths are Rhythm, Treble Clef, Bass Clef, Both Clefs, and Keys and Signs. Extra packs
+        add the alto clef, more keys, more rhythm, and intervals.
       </p>
       <div class="s-modes-grid">
         <div class="s-mode-card s-mode-a">
-          <div class="s-mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></div>
-          <h3>Learn</h3>
-          <p>Each new note on a piano-style keyboard. Wrong taps gently point you to the right key — no score pressure.</p>
+          <h3>Meet two notes</h3>
+          <p>They drop onto the staff, and each one lights up together with its piano key.</p>
         </div>
         <div class="s-mode-card s-mode-b">
-          <div class="s-mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-          <h3>Drill</h3>
-          <p>Instant-feedback flashcards until it sticks. Hear warm piano samples on every note.</p>
+          <h3>Practice that ends</h3>
+          <p>A note you miss comes back once with help, then you move on. A short check earns up to three stars.</p>
         </div>
         <div class="s-mode-card s-mode-a">
-          <div class="s-mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
-          <h3>Quest</h3>
-          <p>A short round limited to what you just learned. Score 80% for a badge; beat Rapid for a bonus star.</p>
+          <h3>Play a song</h3>
+          <p>Some treble lessons end with a song you play yourself. It grows as you learn more notes.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- THREE MODES + MASTERY -------------------------------------------- -->
-  <section class="s-section-alt">
+  <!-- GAMES ------------------------------------------------------------ -->
+  <section class="s-section-alt" id="games">
     <div class="container">
-      <h2 class="s-h2">Three practice modes. Progress parents can see.</h2>
-      <p class="s-section-lede">
-        Build the instant recall sight-reading demands — then check the Mastery Map when you want
-        the 30-second overview.
-      </p>
+      <h2 class="s-h2">Games to win, progress parents can see.</h2>
       <div class="s-feature-grid">
         <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="18" r="3"></circle><path d="M11 18V4l8-2v13"></path><circle cx="16" cy="15" r="3"></circle></svg></div>
-          <h4>Name That Note — free forever</h4>
-          <p>See a note on the staff and identify it. Treble, bass, and alto; easy, medium, and hard. Included with the download forever.</p>
+          <h4>Path games</h4>
+          <p>Win games such as Beat Garden, Tile Rush and Light the Keys. Beat Garden is free and opens after the first rhythm lesson.</p>
         </div>
         <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"></path><path d="M8 6h8"></path><path d="M8 10h8"></path><path d="M8 14h5"></path></svg></div>
-          <h4>Name That Key</h4>
-          <p>Recognize key signatures — sharps and flats — at a glance. Unlocks with Unlock Everything.</p>
+          <h4>Mystery songs</h4>
+          <p>Name That Note plays a song one note at a time and names it at the end. It is free in treble, bass and alto. In Note Values, you rebuild the rhythm of a song. Each has a timed Rapid mode too.</p>
         </div>
         <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
-          <h4>Note Values</h4>
-          <p>Master note and rest durations: whole, half, quarter, eighth, sixteenth (plus dotted and 32nd as you advance).</p>
+          <h4>For grown-ups</h4>
+          <p>A progress report shows what your child has learned, with a certificate for each finished path.</p>
         </div>
         <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg></div>
-          <h4>Mastery Map</h4>
-          <p>Color-coded progress across every note taught so far — for students, parents, and teachers.</p>
-        </div>
-        <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></div>
-          <h4>Real piano samples</h4>
-          <p>Sound starts on — hear notes, keys, and durations. Listen on every Learn card. Mute anytime in Settings.</p>
-        </div>
-        <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
           <h4>Privacy-first</h4>
-          <p>No account, no login, no data collection, no ads. Everything stays on your device.
+          <p>No account, no data collection, no ads. Everything stays on your device.
             <a href={privacyUrl}>Privacy policy</a> ·
             <a href="mailto:support@alpinesquad.com">support@alpinesquad.com</a></p>
         </div>
@@ -262,14 +207,13 @@ const schema = {
       <p class="s-eyebrow">Pricing</p>
       <h2 class="s-h2">Honest freemium. One unlock. No subscription.</h2>
       <p class="s-section-lede">
-        Download MusicQuest on the App Store. Name That Note is free forever. Music Journey’s first
-        3 units are free. When you’re ready for more, Unlock Everything is a single
+        The first 7 lessons, Name That Note and Beat Garden are free. When you’re ready for more,
+        Unlock Everything is a single
         <span class="s-price" style="font-size:1.15em;display:inline">$2.99</span> purchase.
       </p>
       <ul class="mq-price-list">
-        <li><strong>Included forever:</strong> Name That Note (treble, bass &amp; alto)</li>
-        <li><strong>Included:</strong> Music Journey units 1–3</li>
-        <li><strong>Unlock Everything — $2.99 once:</strong> Name That Key, Note Values, Journey units 4+</li>
+        <li><strong>Free:</strong> The first 7 lessons, Name That Note in every clef, and Beat Garden</li>
+        <li><strong>Unlock Everything — $2.99 once:</strong> The rest of the 34 lessons, the extra packs, and the other games</li>
         <li><strong>Never:</strong> subscription, ads, or account wall</li>
       </ul>
       <div class="s-hero-cta" style="margin-top:28px">
@@ -301,13 +245,30 @@ const schema = {
   <section class="s-final">
     <div class="container-narrow">
       <h2>Every fluent reader started with one note.</h2>
-      <p>Available on the App Store for iPhone. Free Name That Note forever — Unlock Everything $2.99 one-time.</p>
+      <p>For iPhone and iPad. The first 7 lessons are free, and $2.99 once unlocks the rest.</p>
       <AppStoreButton href={appUrlCta} label="Download MusicQuest on the App Store" />
     </div>
   </section>
 </AppShell>
 
 <style>
+  /* On wide screens the icon is the page's one picture, to the right of the text. */
+  @media (min-width: 1000px) {
+    .s-hero .s-hero-inner { max-width: 1200px; }
+    .s-hero .s-hero-icon {
+      position: absolute;
+      top: 50%;
+      right: 72px;
+      width: 256px;
+      height: 256px;
+      margin: 0;
+      border-radius: 58px;
+      transform: translateY(-50%);
+      box-shadow: 0 30px 80px rgba(29, 29, 31, 0.26);
+    }
+    .s-hero .s-hero-inner h1 { max-width: min(18ch, calc(100% - 340px)); }
+    .s-hero .s-lede, .s-hero .s-hero-cta { max-width: min(56ch, calc(100% - 360px)); }
+  }
   .mq-price-list {
     margin: 0;
     padding-left: 1.2rem;
