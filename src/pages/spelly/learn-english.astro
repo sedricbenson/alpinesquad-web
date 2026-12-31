@@ -5,7 +5,7 @@ import { appStoreUrl, APP_IDS, breadcrumbList } from '../../lib/seo';
 
 const title = 'Spelly for English Learners — Learn English Spelling by Sight | ESL App';
 const description =
-  'Learn English spelling visually with Spelly. Picture-to-word association is how the brain actually learns vocabulary — perfect for ESL students, IELTS/TOEFL prep, and anyone learning English. Available on the App Store.';
+  'Learn English spelling with pictures. See the picture, pick the right spelling, and practice ten words a day. More than 850 everyday words in 23 sets. No ads, no account. On the App Store for iPhone and iPad.';
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://alpinesquad.com';
 const appUrlCta = appStoreUrl(APP_IDS.spelly, 'web-spelly-esl');
 const schema = {
@@ -25,8 +25,8 @@ const schema = {
       <p class="s-eyebrow">For English learners</p>
       <h1>Learn English spelling<br />by <span class="s-hero-accent">sight</span>.</h1>
       <p class="s-lede">
-        Picture-to-word association is how the brain actually learns vocabulary. Spelly is
-        ad-free, and built with ESL students, IELTS/TOEFL prep, and immigrant learners in mind.
+        See the picture, pick the right spelling, and practice ten words a day. More than 850
+        everyday words in 23 sets, with no ads and no account.
       </p>
       <div class="s-hero-cta">
         <AppStoreButton href={appUrlCta} label="Download Spelly on the App Store" />
@@ -36,26 +36,23 @@ const schema = {
 
   <section class="s-section">
     <div class="container">
-      <h2 class="s-h2">Why visual spelling works</h2>
+      <h2 class="s-h2">Pictures instead of translations</h2>
       <p class="s-section-lede">
-        English spelling is famously irregular. Picture-based learning bypasses the rote phonetic
-        confusion and locks the word straight to its meaning.
+        English spelling is famously irregular. Spelly ties each word to its picture or meaning,
+        then shows you where the tricky letters are.
       </p>
       <div class="s-feature-grid">
         <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
           <h4>See the meaning</h4>
-          <p>The emoji shows you what the word is. No translation needed. Direct image-to-spelling association.</p>
+          <p>The picture shows you what the word is, so there is nothing to translate.</p>
         </div>
         <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
           <h4>Spot the trap</h4>
-          <p>Pick from four spellings — only one is right. Trains your eye on the subtle differences ESL learners hit most.</p>
+          <p>At the 13 and up level you pick from five spellings, and only one is right.</p>
         </div>
         <div class="s-feature">
-          <div class="s-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
-          <h4>Track progress</h4>
-          <p>Comprehension levels (L1 → Mastered) across 23 categories. See exactly where you're improving.</p>
+          <h4>See what you know</h4>
+          <p>Words you miss come back in the Daily 10. A badge for each set shows when you have spelled every word right.</p>
         </div>
       </div>
     </div>
@@ -66,8 +63,6 @@ const schema = {
       <h2 class="s-h2">Built for English learners</h2>
       <div class="s-audience-row">
         <span class="s-chip">ESL students</span>
-        <span class="s-chip">IELTS prep</span>
-        <span class="s-chip">TOEFL prep</span>
         <span class="s-chip">New immigrants</span>
         <span class="s-chip">English as a foreign language</span>
         <span class="s-chip">Adult learners</span>
